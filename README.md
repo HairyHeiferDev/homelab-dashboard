@@ -32,16 +32,20 @@ python -m venv venv
 source venv/bin/activate
 pip install -r requirements.txt
 cp .env.example .env   # then fill in your own values
-python main.py
+uvicorn main:app --host 127.0.0.1 --port 8000
 ```
+
+The backend then runs at http://localhost:8000.
 
 ### Frontend
 
 ```bash
 cd Frontend
-npm install
-npm run dev
+pnpm install
+pnpm dev
 ```
+
+The frontend then runs at http://localhost:5173. This project uses pnpm (see `Frontend/pnpm-lock.yaml`), not npm.
 
 ## Environment variables
 
