@@ -21,6 +21,12 @@ Built by Josh Harvey, a Software Engineering Technology student at Conestoga Col
 └── homelab/           # Pi-hole and WAF configs
 ```
 
+## Prerequisites
+
+- Python 3 with `venv` and `pip`
+- Node.js with `pnpm` (frontend)
+- Docker (optional, for the Pi-hole and WAF compose files under `homelab/`)
+
 ## Setup
 
 ### Backend
@@ -29,7 +35,7 @@ Built by Josh Harvey, a Software Engineering Technology student at Conestoga Col
 git clone https://github.com/HairyHeiferDev/homelab-dashboard.git
 cd homelab-dashboard
 python -m venv venv
-source venv/bin/activate
+source venv/bin/activate   # Windows: venv\Scripts\activate
 pip install -r requirements.txt
 cp .env.example .env   # then fill in your own values
 uvicorn main:app --host 127.0.0.1 --port 8000
@@ -56,6 +62,7 @@ Set these in a local `.env` file (see `.env.example`). Never commit a real `.env
 | `SECRET_TOKEN` | API key the frontend sends with each request |
 | `ADMIN_USERNAME` | Dashboard login username |
 | `ADMIN_PASSWORD` | Dashboard login password |
+| `PIHOLE_WEBPASSWORD` | Pi-hole admin password, set in the environment for `homelab/pihole/docker-compose.yml` (not in `.env.example`) |
 
 ## API
 
