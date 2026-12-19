@@ -1,0 +1,33 @@
+# Environment files and secrets - never commit these
+.env
+.env.*
+*.env
+passwords*
+secrets*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+venv/
+env/
+.venv/
+
+# Node
+node_modules/
+dist/
+
+# OS and editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Runtime data and certificates - never commit
+*.db
+*.db-shm
+*.db-wal
+*.pem
+cli_pw
+etc-pihole/
+dhcp.leases
